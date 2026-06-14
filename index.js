@@ -1,9 +1,22 @@
 const express = require('express');
 const app = express();
 const PORT = 3000;
+const morgan = require('morgan');
+const dotenv = require('dotenv')
 
 app.use(express.json())
+app.use(morgan('dev'))
+dotenv.config()
 
+
+app.use((req, res, next) => {
+    console.log("middleware chala");
+    req.reqTime = new Date().toISOString()
+    next()
+    
+});
+app.use(morgan('dev'));
+app.use(express.json())
 
 
 
